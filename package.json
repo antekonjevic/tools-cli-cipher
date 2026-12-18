@@ -1,0 +1,28 @@
+{
+  "name": "cipher",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Encrypts files: a core library for Node and browsers, and a command line tool",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "bin": { "cipher": "./src/cli/main.js" },
+  "exports": { ".": "./src/core/index.js" },
+  "imports": {
+    "#scrypt": {
+      "browser": "./src/core/scrypt-browser.js",
+      "default": "./src/core/scrypt-node.js"
+    }
+  },
+  "files": ["src"],
+  "scripts": {
+    "test": "node --test 'test/*.test.js'",
+    "coverage": "node --test --experimental-test-coverage --test-coverage-include='src/**/*.js' --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 --test-reporter=spec 'test/*.test.js'"
+  },
+  "peerDependencies": { "@noble/hashes": "2.4.0" },
+  "peerDependenciesMeta": { "@noble/hashes": { "optional": true } },
+  "devDependencies": {
+    "@noble/hashes": "2.4.0",
+    "playwright": "1.66.0"
+  }
+}
